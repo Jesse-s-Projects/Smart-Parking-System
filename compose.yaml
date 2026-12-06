@@ -1,0 +1,43 @@
+services:
+  database:
+    container_name: parksmart-db
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: smart_parking
+      POSTGRES_USER: parking
+      POSTGRES_PASSWORD: parking-local
+    volumes:
+      - parking-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U parking -d smart_parking"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  app:
+    container_name: parksmart-app
+    build: .
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "0.0.0.0:5000:5000"
+    environment:
+      DB_HOST: database
+      DB_NAME: smart_parking
+      DB_USER: parking
+      DB_PASSWORD: parking-local
+      HOST: 0.0.0.0
+      SERVE_BUILT_UI: "true"
+      CORS_ORIGINS: http://localhost:5000,http://127.0.0.1:5000
+      REPORT_SMTP_URL: "${REPORT_SMTP_URL:-}"
+      REPORT_FROM_EMAIL: "${REPORT_FROM_EMAIL:-}"
+      DEMO_USER_PASSWORD: "${DEMO_USER_PASSWORD:-parksmart-driver}"
+      DEMO_ADMIN_PASSWORD: "${DEMO_ADMIN_PASSWORD:-parksmart-admin}"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  parking-data:
