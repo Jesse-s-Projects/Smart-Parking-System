@@ -18,7 +18,6 @@ ON CONFLICT (vehicle_id) DO NOTHING;
 INSERT INTO parking_facility (facility_id, name, address, latitude, longitude)
 VALUES ('33333333-3333-4333-8333-333333333333', 'Demo Parking Garage', '123 Demo Street, San Angelo, TX', 31.463800, -100.437000)
 ON CONFLICT (facility_id) DO NOTHING;
--- Address and coordinates above are fictional demo values, not a real facility.
 
 INSERT INTO parking_floor (floor_id, facility_id, name, floor_number)
 VALUES
@@ -29,15 +28,18 @@ ON CONFLICT (floor_id) DO NOTHING;
 INSERT INTO parking_space (floor_id, space_number, space_type)
 SELECT '44444444-4444-4444-8444-444444444444'::uuid,
        'A-' || LPAD(n::text, 2, '0'),
-       CASE WHEN n = 1 THEN 'accessible' WHEN n = 2 THEN 'ev' ELSE 'standard' END
+       CASE WHEN n = 1 THEN 'accessible' WHEN n = 2 THEN 'ev' WHEN n = 3 THEN 'compact' ELSE 'standard' END
 FROM generate_series(1, 8) AS n
 ON CONFLICT (floor_id, space_number) DO NOTHING;
 
 INSERT INTO parking_space (floor_id, space_number, space_type)
 SELECT '55555555-5555-4555-8555-555555555555'::uuid,
        'B-' || LPAD(n::text, 2, '0'),
-       CASE WHEN n = 1 THEN 'accessible' ELSE 'standard' END
+       CASE WHEN n = 1 THEN 'accessible' WHEN n = 2 THEN 'ev' WHEN n = 3 THEN 'compact' ELSE 'standard' END
 FROM generate_series(1, 8) AS n
 ON CONFLICT (floor_id, space_number) DO NOTHING;
+
+UPDATE users SET phone = '+13255550123'
+WHERE email IN ('demo@parking.local', 'admin@parking.local') AND phone IS NULL;
 
 COMMIT;
