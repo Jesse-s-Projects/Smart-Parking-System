@@ -1,0 +1,288 @@
+/* Kiosk-specific UI configuration that lays on top of ../../ui/theme.css */
+
+.kiosk {
+  max-width: 102rem;
+  margin-inline: auto;
+  min-height: 100dvh;
+  padding: clamp(.75rem, 2vw, 2rem);
+  font-size: clamp(1.12rem, 2.05vw, 1.5rem);
+}
+
+.kiosk-header {
+  display: flex;
+  align-items: center;
+  padding-bottom: 1.25rem;
+}
+
+.kiosk-header .brand-mark {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.kiosk-panel {
+  min-height: 25rem;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  display: grid;
+  align-content: start;
+  gap: clamp(.9rem, 2.5vw, 1.7rem);
+}
+
+.kiosk h1 {
+  font-size: clamp(2rem, 5.2vw, 4rem);
+}
+
+.kiosk label {
+  font-size: 1em;
+}
+
+.kiosk button,
+.kiosk input,
+.kiosk select {
+  min-height: clamp(3.3rem, 6.6vw, 4.4rem);
+}
+
+.kiosk button {
+  padding-inline: clamp(.65rem, 2vw, 1.3rem);
+}
+
+.kiosk-start {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+
+.kiosk-start button {
+  min-height: clamp(5.5rem, 13vw, 9rem);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  text-wrap: balance;
+}
+
+.walk-up {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.15rem, 4vw, 3rem);
+}
+
+.touch-section {
+  display: grid;
+  align-content: start;
+  gap: .85rem;
+}
+
+.space-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+}
+
+.space-buttons button {
+  display: grid;
+  gap: .15rem;
+}
+
+.space-buttons button strong {
+  font-size: 1.2em;
+}
+
+.space-buttons button span {
+  color: var(--muted);
+  font-size: .85em;
+}
+
+.space-buttons button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #d8e7f6;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.touch-field {
+  display: grid;
+  gap: .45rem;
+}
+
+.touch-input-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: .45rem;
+}
+
+.touch-input-line button {
+  font-size: .82em;
+}
+
+.touch-keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3.2rem, 1fr));
+  gap: .25rem;
+}
+
+.touch-keys button {
+  min-height: 3rem;
+  padding: .2rem;
+}
+
+.touch-keys .key-back {
+  grid-column: span 2;
+}
+
+.lookup-form {
+  max-width: 44rem;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .55rem 0;
+}
+
+.checkbox input {
+  width: 1.65rem;
+  min-height: auto;
+  height: 1.65rem;
+  accent-color: var(--accent);
+}
+
+.ticket {
+  border-left: 3px solid var(--accent);
+  padding: .6rem .95rem;
+  background: #e4edf6;
+}
+
+.ticket code {
+  display: block;
+  font-size: clamp(1.4rem, 5vw, 3rem);
+  color: var(--accent);
+  letter-spacing: .09em;
+  overflow-wrap: anywhere;
+}
+
+.receipt {
+  margin: 0;
+  display: grid;
+  gap: .4rem;
+}
+
+.receipt>div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.receipt dt {
+  color: var(--muted);
+}
+
+.receipt dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 650;
+}
+
+.kiosk-panel footer {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  display: flex;
+}
+
+@media (max-width: 790px) {
+  .walk-up {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kiosk-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(19rem, 1fr);
+  gap: 1.5rem;
+  align-items: start
+}
+
+.kiosk-entry .walk-up {
+  grid-template-columns: 1fr
+}
+
+.kiosk-entry .space-buttons {
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+}
+
+.touch-input-line {
+  grid-template-columns: 1fr
+}
+
+.key-panel {
+  background: #edf2f8;
+  border: 1px solid #9da9b4;
+  padding: 1rem;
+  border-radius: .45rem;
+  display: grid;
+  gap: .7rem
+}
+
+.key-panel output {
+  min-height: 2.7rem;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+  font-family: monospace
+}
+
+.key-panel .touch-keys {
+  grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr))
+}
+
+@media(max-width:760px) {
+  .kiosk-entry {
+    grid-template-columns: 1fr
+  }
+
+  .kiosk-entry .space-buttons {
+    grid-template-columns: repeat(2, 1fr)
+  }
+}
+
+.kiosk-header {
+  background: #10283f;
+  border-top: 3px solid #df9c50;
+  padding: .75rem 1rem;
+}
+
+.kiosk-header .brand,
+.kiosk-header .brand-mark {
+  color: white;
+}
+
+.kiosk-header .brand-mark {
+  border-color: #df9c50;
+}
+
+.kiosk-entry {
+  grid-template-columns: minmax(0, 1fr) minmax(24rem, 1.35fr);
+}
+
+.key-panel {
+  border-radius: 0;
+}
+
+.key-panel .touch-keys {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .45rem;
+}
+
+.key-panel .touch-keys button {
+  min-height: clamp(3.15rem, 5vw, 4.4rem);
+  padding: 0;
+  font-size: clamp(1.125rem, 2vw, 1.6rem);
+}
+
+.key-panel .key-back {
+  grid-column: span 2;
+  background: #dce6f0;
+}
+
+@media (max-width: 900px) {
+  .kiosk-entry {
+    grid-template-columns: 1fr;
+  }
+}
