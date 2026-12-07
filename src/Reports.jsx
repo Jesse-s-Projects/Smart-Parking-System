@@ -1,7 +1,8 @@
 // Reports UI for the admin page
 
 import { useEffect, useState } from "react";
-import { api, apiUrl, money } from "./api.js";
+import { api, apiUrl } from "./api.js";
+import { money } from "./utilities.js";
 import { Notice } from "./common.jsx";
 
 // Creates presets of reports and timelines

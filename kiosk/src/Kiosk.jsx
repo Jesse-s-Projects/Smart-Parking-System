@@ -2,12 +2,12 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { api, dateTime, money } from "../../src/api.js";
+import { api } from "../../src/api.js";
+import { dateTime, money, spaceTypes } from "../../src/utilities.js";
 import "../../ui/theme.css";
 import "./kiosk.css";
 
 // Mapping values for display.
-const spaceTypes = { standard: "Standard", accessible: "Accessible", ev: "EV charging", compact: "Compact" };
 const titles = { walk: "Find a space", arrive: "Check in", leave: "Check out" };
 const headings = { held: "Reservation found", active: "Parking session", completed: "Checked out", expired: "Reservation expired" };
 

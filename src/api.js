@@ -24,13 +24,3 @@ export async function api(path, body, method = body === undefined ? "GET" : "POS
   if (!response.ok) throw Object.assign(new Error(data.error || "ParkSmart could not complete the request."), { status: response.status });
   return data;
 }
-
-// Currency formatting. These should probably be moved to a separate 'utilities.js' or something at some point.
-export function money(cents) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
-}
-
-// Date and time formatting.
-export function dateTime(value) {
-  return new Date(value).toLocaleString();
-}

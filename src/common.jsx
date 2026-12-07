@@ -1,7 +1,6 @@
 // Handful of reusable components so they arne't defined multiple times
 
-import { dateTime, money } from "./api.js";
-import { statuses } from "./parking.js";
+import { dateTime, money, statuses } from "./utilities.js";
 
 // General error display
 export function Notice({ error }) {

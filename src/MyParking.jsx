@@ -1,7 +1,8 @@
 // Component to show the user's sessions, history, vehicles, and contact info.
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api, dateTime } from "./api.js";
+import { api } from "./api.js";
+import { dateTime } from "./utilities.js";
 import { Notice, SessionDetails, Status, VehicleDescription } from "./common.jsx";
 
 // Allows adding of new vehicles and editing of current ones.

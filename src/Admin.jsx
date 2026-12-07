@@ -1,11 +1,11 @@
 // Admin page to provide management capabilities.
 
 import { useCallback, useEffect, useState } from "react";
-import { api, dateTime, money } from "./api.js";
+import { api } from "./api.js";
+import { dateTime, money, spaceTypes } from "./utilities.js";
 import { Notice, Status, VehicleDescription } from "./common.jsx";
 import { FloorPlan, FloorSelector } from "./ParkingMap.jsx";
 import Reports from "./Reports.jsx";
-import { spaceTypes } from "./parking.js";
 
 // Sections/tabs for different functions. Still not sure exactly how to split these, as I think some of them can be combined maybe?
 const sections = ["Reports", "Sessions", "Vehicle records", "Spaces and floors"];

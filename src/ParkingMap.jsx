@@ -1,9 +1,9 @@
 // This is the main parking map/selection component. A bit gross in some places, really needs some TLC.
 
 import { useCallback, useEffect, useState } from "react";
-import { api, apiUrl, dateTime, money } from "./api.js";
+import { api, apiUrl } from "./api.js";
+import { dateTime, money, spaceTypes, statuses } from "./utilities.js";
 import { Notice, Status } from "./common.jsx";
-import { spaceTypes, statuses } from "./parking.js";
 
 // Allows a user to change the currently displayed floor for viewing/seletcion.
 export function FloorSelector({ floors, value, onChange }) {
