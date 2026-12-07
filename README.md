@@ -1,42 +1,37 @@
 # Smart-Parking-System
-Automatic parking system with mobile and web integration that uses a check-in kiosks and SQL databases to track and log vehicles, helping to manage congestion, minimize tracking errors,
-and streamline the parking process for customers.
+Automatic parking system with web integration that uses check-in kiosks and a SQL database to track and log vehicles, helping to manage congestion, minimize tracking errors, and streamline the parking process for customers.
 
 # Requirements
-Below are the following requirements to run the website reservation system:
-* Node.js LTS
-* npm — comes with Node.js
-* React
-* React DOM
-* Vite — development/build tool
-* Postgre SQL
+* Docker Desktop with Docker Compose
+* Git
 
-# Configuring the Database
-1. Download PostGRESQL at: https://www.postgresql.org/download/
-2. Open pgAdmin once installed.
-3. Create a database named parksmart
-4. Right-click the database and open the query tool
-5. Open 001_create_database.sql and execute the script
-6. Success! These should create the necessary tables and database.
-
-# Configuring the Server
-1. Navigate to the server folder
-2. Copy .env.example and rename to .env
-3. Enter your own PostGRESQL server details into the file and replace the placeholder information
-4. While still in the server folder, install the dependencies: npm install.
-5. Start node: node server.js
-6. You should see something like: ParkSmart API running on http://localhost:5000. This means the server is now running.
+# Tech Stack
+* React and Vite for the website and kiosk
+* Node.js and Express for the API
+* PostgreSQL for the database
+* Docker Compose to run the app and database
 
 # Setup and Running the App
-1. Install Node.js from the official website: https://nodejs.org/en/download
-2. Clone the repo: git clone https://github.com/Jesse-s-Projects/Smart-Parking-System
-3. Open cmd(Command Prompt) in the current working directory(CWD) and navigate to the project: cd Smart-Parking-System
-4. Install the dependencies: npm install
-5. Start the app: npm run dev
-6. Copy the local host link from cmd, paste it into the browser, and press enter. This should navigate to the website.
+1. Ensure the Docker service is running. On Windows, make sure Docker Desktop is open.
+2. Clone the repo: `git clone https://github.com/Jesse-s-Projects/Smart-Parking-System.git`.
+3. Navigate into the repo directory.
+4. Start the app and database: `docker compose up --build --wait`.
+5. Open the website at http://localhost:5000/.
+6. Open the kiosk at http://localhost:5000/kiosk/.
 
-# Running the Kiosk
-1. Open Command Prompt, navigate to the project directory, and then the kiosk folder.
-2. Install the dependencies: npm install
-3. Once there, run the following command: npm run dev -- --port 5174.
-4. The kiosk should now be running.
+The app creates the database tables and loads demo data automatically. The default website accounts are:
+* Driver: `demo@parking.local` / `parksmart-driver`
+* Admin: `admin@parking.local` / `parksmart-admin`
+
+To stop the app and database while keeping your data, run `docker compose down`.
+
+To stop the app and database and destroy any data permanently, run `docker compose down --volumes`.
+
+# Environment Settings
+Docker Compose runs with the defaults in `compose.yaml`. To change the demo passwords or enable report email, create a file named `.env` in the same folder as `compose.yaml`.
+
+* Set `DEMO_USER_PASSWORD` and `DEMO_ADMIN_PASSWORD` to change the demo website passwords. Each password must be 8 to 200 characters.
+* Set `REPORT_SMTP_URL` to your SMTP connection URL and `REPORT_FROM_EMAIL` to the sender address to enable report email. This will be updated to be more user friendly in a later release.
+* After saving the file, run `docker compose up --build --wait` again to apply the settings.
+
+For local development outside Docker, copy `server/.env.example` to `server/.env` and enter your PostgreSQL connection details. To point the kiosk at a different API address, copy `kiosk/.env.example` to `kiosk/.env` and edit `VITE_API_URL`. Keep files containing passwords out of Git.
