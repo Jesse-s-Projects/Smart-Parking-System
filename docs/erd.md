@@ -6,8 +6,8 @@ compact: true
 ---
 [Back to Main Page](index)
 
-Document Version 1.0
+Document Version 1.1
 
-### Current ERD (v1)
+### Entity Relationship Diagram
 
 ![Entity Relationship Diagram](images/erd.png)

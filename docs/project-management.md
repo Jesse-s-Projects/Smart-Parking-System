@@ -6,7 +6,7 @@ compact: true
 ---
 [Back to Main Page](index)
 
-Document Version 1.0
+Document Version 1.1
 
 ### Development Methodology
 
@@ -18,14 +18,15 @@ The team's process may be adjusted throughout the project based on project needs
 
 The team will use Discord as its primary communication method.
 
-Communication will be used to:
+The team uses Discord for the following.
+
 * Coordinate development activities
 * Discuss requirements and design decisions
 * Identify blockers
 * Request assistance or review
 * Coordinate integration between application components
 
-Major design decisions and changes affecting multimple areas of the application should be discussed with the team before implementation.
+Major design decisions and changes affecting multiple areas of the application should be discussed with the team before implementation.
 
 ### Task Management
 
@@ -51,18 +52,20 @@ Team members should pull the latest changes frequently to avoid conflicts with a
 
 Project documentation will be maintained alongside development and published using GitHub Pages.
 
-Documentation will include relevant project information such as:
+The documentation covers the following.
+
 * Project proposal and overview
-* Requirements Specification
+* Requirements specification
 * Project management processes
 * System and database design
-* Development/setup instructions
+* User guide, admin guide, and setup instructions
 
-Documentation should be updated when significant changes make existing information innacurate.
+Documentation should be updated when significant changes make existing information inaccurate.
 
 ### Progress Tracking
 
-Project progress will be primarily measured through:
+The team tracks progress using the following.
+
 * Completion of tracked tasks
 * Implementation of project requirements
 * Working software functionality

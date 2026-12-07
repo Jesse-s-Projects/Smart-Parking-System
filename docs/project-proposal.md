@@ -6,7 +6,7 @@ compact: true
 ---
 [Back to Main Page](index)
 
-Document Version 1.0
+Document Version 1.1
 
 ### Basic Info
 
@@ -21,11 +21,11 @@ Team:
     * Database & Documentation
 
 Tech Stack:
-* React.js (Frontend)
-* Next.js (Frontend & Backend)
+* React and Vite (Website and kiosk)
+* Express and Node.js (Backend)
 * PostgreSQL (Database)
-* Github & Github Pages (Source Control & Documentation)
-* OpenStreetMap (Navigation integration)
+* GitHub and GitHub Pages (Source control and documentation)
+* Docker Compose (Local setup)
 
 ### Problem Statement
 
@@ -33,25 +33,16 @@ Tech Stack:
 
 ### Objectives
 
-1. Entry & Exit Monitoring
-    * Monitor arrival and departure times of vehicles exiting/leaving the parking garage. Also, store relevant vehicle information, such as color, make, model, year, and license place number for security purposes.
-
-2. Parking Duration & Fee Calculation
-    * Display time elapsed in parking space, arrival and departure times, and fee amount in appropriate currency to user. If applicable, factors in damage fees and other penalties.
-
-3. Mapping & Parking Availability
-    * Create navigation system where user can view and select different floors and available parking spaces. If there is parking congestion, the system will estimate a time when to check back for available parking.
-
-4. Generate Reports & Financial Insights
-    * Generate and analyze monthly reports based on earnings and use insights to make decisions and improve the system.
-
-5. Additional Features
-    * Prompt users to submit feedback and describe and rate their experience, implement measures to prevent misuse, and securely store data using encryption methods.
+1. Record when vehicles arrive and leave.
+2. Show the parking duration and calculate a demo fee.
+3. Show available spaces by floor and space type.
+4. Give administrators tools to manage spaces and review reports.
+5. Let drivers leave feedback on completed stays.
 
 ### Key Features
 
-* Real-time tracking for free parking spaces
-* Search and filtering capabilities for workers to easily find preferred spots
-* User checking to prevent non-workers access
-* An interactive map to see which spots are available
-* Admin dashboard for lot managers to manage system health
+* Website reservations and kiosk walk-up parking
+* Kiosk check-in and checkout using a parking code
+* Floor plans with space markers
+* Admin tools to add, block, and retire spaces
+* Monthly report downloads and optional email delivery
