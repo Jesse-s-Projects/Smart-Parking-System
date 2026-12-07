@@ -1,113 +1,127 @@
-// Replace your existing App.jsx with this version to add phone-based reservations,
-// live status refresh, database-backed activity history, and Stripe Checkout.
-import { useEffect, useState } from "react";
+// Primary web app component.
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { api } from "./api.js";
+import { Brand, Notice } from "./common.jsx";
+import ParkingMap from "./ParkingMap.jsx";
+import MyParking from "./MyParking.jsx";
+import Admin from "./Admin.jsx";
+import "../ui/theme.css";
 import "./App.css";
-const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-function App() {
-  const [spots, setSpots] = useState([]);
-  const [history, setHistory] = useState([]);
-  const [selectedSpot, setSelectedSpot] = useState(null);
-  const [search, setSearch] = useState("");
-  const [activePage, setActivePage] = useState("Dashboard");
-  const [phone, setPhone] = useState("");
-  const [customerName, setCustomerName] = useState("");
-  const [reservation, setReservation] = useState(null);
+// Function that handles sign in and new account registration.
+function SignIn({ onLogin }) {
+  // Register state variable controls which API endpoint to hit and how to display the UI.
+  const [register, setRegister] = useState(false);
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState("");
 
-  async function loadData() {
-    try {
-      const [spotsResponse, historyResponse] = await Promise.all([
-        fetch(`${API}/api/parking-spots`), fetch(`${API}/api/history?limit=12`)
-      ]);
-      if (!spotsResponse.ok || !historyResponse.ok) throw new Error("API request failed");
-      const [spotData, historyData] = await Promise.all([spotsResponse.json(), historyResponse.json()]);
-      setSpots(spotData); setHistory(historyData);
-      setSelectedSpot(current => current ? spotData.find(s => String(s.id) === String(current.id)) || current : null);
-    } catch (error) { console.error("Unable to load ParkSmart data:", error); }
-  }
-  useEffect(() => {
-    loadData();
-    const timer = setInterval(loadData, 5000);
-    return () => clearInterval(timer);
-  }, []);
+  const [passwordFocus, setPasswordFocus] = useState(false);
+  const [password, setPassword] = useState("");
 
-  const available = spots.filter(s => s.status === "available").length;
-  const occupied = spots.filter(s => s.status === "occupied").length;
-  const reserved = spots.filter(s => s.status === "reserved").length;
-  const filteredSpots = spots.filter(s => String(s.id).toLowerCase().includes(search.toLowerCase()));
-
-  async function reserveSpot() {
-    if (!selectedSpot) return;
-    if (!/^\+?[1-9]\d{7,14}$/.test(phone.replace(/[^\d+]/g, ""))) {
-      setNotice("Enter a valid phone number including country code, e.g. +15551234567."); return;
-    }
-    setBusy(true); setNotice("");
-    try {
-      const response = await fetch(`${API}/api/reservations`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ spotId: selectedSpot.id, phone, name: customerName })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Reservation failed");
-      setReservation(data.reservation); setSelectedSpot(data.spot);
-      setNotice(`Spot ${data.spot.id} reserved. Complete payment to secure your booking.`);
-      await loadData();
-    } catch (error) { setNotice(error.message); }
-    finally { setBusy(false); }
-  }
-  async function payForReservation() {
-    if (!reservation) return;
+  async function submit(event) {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(event.currentTarget));
     setBusy(true);
+    setError("");
     try {
-      const response = await fetch(`${API}/api/reservations/${reservation.id}/checkout`, { method: "POST" });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Could not start checkout");
-      window.location.assign(data.checkoutUrl);
-    } catch (error) { setNotice(error.message); setBusy(false); }
+      onLogin(await api(register ? "/auth/register" : "/auth/login", values));
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      setBusy(false);
+    }
   }
-  const eventLabel = e => ({
-    reservation_created: "Reservation created",
-    payment_started: "Payment checkout started",
-    payment_completed: "Payment completed",
-    customer_checked_in: "Customer checked in",
-    parking_spot_cleared: "Parking spot cleared",
-    reservation_expired_no_show: "Reservation expired (no-show)"
-  }[e] || e.replaceAll("_", " "));
-  return <div className="app">
-    <aside className="sidebar">
-      <div className="logo"><div className="logo-icon">P</div><div><h2>ParkSmart</h2><span>Smart Parking</span></div></div>
-      <nav>{["Dashboard","Parking Map","Reservations","History"].map((page,i)=><button key={page} className={activePage===page?"nav-item active":"nav-item"} onClick={()=>setActivePage(page)}><span>{["⌂","▦","◷","↺"][i]}</span>{page}</button>)}</nav>
-      <div className="sidebar-bottom"><div className="user-card"><div className="avatar">PS</div><div><strong>ParkSmart Admin</strong><small>Facility manager</small></div></div></div>
-    </aside>
-    <main className="main">
-      <header className="header"><div><div className="breadcrumb">Home / {activePage}</div><h1>{activePage}</h1></div><div className="header-actions"><div className="search"><span>⌕</span><input placeholder="Search parking spot..." value={search} onChange={e=>setSearch(e.target.value)}/></div><button className="notification" onClick={loadData}>↻</button></div></header>
-      <section className="content">
-        <div className="welcome"><div><h2>Parking facility overview</h2><p>Live parking and reservation activity.</p></div><div className="live"><span className="live-dot"></span>Auto-refreshing</div></div>
-        <div className="stats">
-          {[["Total Spaces",spots.length,"blue","P"],["Available",available,"green","✓"],["Occupied",occupied,"red","●"],["Reserved",reserved,"yellow","◷"]].map(([label,value,color,icon])=><div className="stat-card" key={label}><div className={`stat-icon ${color}`}>{icon}</div><div><span>{label}</span><strong>{value}</strong></div></div>)}
+
+  return <main className="login-shell">
+    <section className="surface login-panel">
+      <Brand />
+      <h1>{register ? "Create account" : "Sign in"}</h1>
+      <form className="form" onSubmit={submit}>
+        {register && <div className="field-pair">
+          <label>First name<input name="first_name" autoComplete="given-name" maxLength={100} required /></label>
+          <label>Last name<input name="last_name" autoComplete="family-name" maxLength={100} required /></label>
+        </div>}
+        <label>Email<input name="email" type="email" autoComplete="username" maxLength={100} required /></label>
+        {register && <label>Phone number<input name="phone" type="tel" autoComplete="tel" maxLength={40} required /></label>}
+        <label>Password<input name="password" type="password" autoComplete={register ? "new-password" : "current-password"}
+          value={password} onFocus={() => setPasswordFocus(true)} onBlur={() => setPasswordFocus(false)}
+          onChange={event => { setPassword(event.target.value); setError(""); }}
+          onInvalid={() => { if (register) setError(password.length ? "Password needs at least 8 characters." : "Enter a password."); }}
+          minLength={register ? 8 : undefined} maxLength={200} required /></label>
+        {register && passwordFocus && <aside className="password-tip" role="status">{password.length >= 8 ? "✓" : "○"} 8–200 characters</aside>}
+        <Notice error={error} />
+        <button className="primary" disabled={busy}>{busy ? (register ? "Creating account…" : "Signing in…") : (register ? "Create account" : "Sign in")}</button>
+      </form>
+      <button type="button" className="auth-toggle" disabled={busy} onClick={() => { setError(""); setRegister(!register); }}>
+        {register ? "Back to sign in" : "Create an account"}
+      </button>
+    </section>
+  </main>;
+}
+
+// Decides which UI components to display based on the user.
+function Dashboard({ user, onUser, onLogout }) {
+  const admin = user.role === "admin";
+  const [page, setPage] = useState(admin ? "Admin" : "Parking map");
+  const [logoutBusy, setLogoutBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
+  const onSessionExpired = useCallback(() => {
+    if (mounted.current) onLogout();
+  }, [onLogout]);
+
+  async function logout() {
+    setLogoutBusy(true);
+    setError("");
+    try {
+      await api("/auth/logout", {});
+      onLogout();
+    } catch (failure) {
+      if (failure.status === 401) onLogout();
+      else setError(failure.message);
+    } finally {
+      setLogoutBusy(false);
+    }
+  }
+
+  const pages = admin ? ["Admin", "Parking map"] : ["Parking map", "My parking"];
+  return <>
+    <header className="site-header">
+      <div className="site-header-inner">
+        <Brand />
+        <nav aria-label="Main navigation">{pages.map(item =>
+          <button key={item} type="button" aria-current={page === item ? "page" : undefined} onClick={() => setPage(item)}>{item}</button>
+        )}</nav>
+        <div className="account"><span>{user.first_name} {user.last_name}</span>
+          <button type="button" onClick={logout} disabled={logoutBusy}>{logoutBusy ? "Signing out…" : "Sign out"}</button>
         </div>
-        {notice && <div className="notice">{notice}</div>}
-        {activePage !== "History" ? <div className="dashboard-grid">
-          <section className="panel parking-panel"><div className="panel-header"><div><h3>Parking Facility</h3><p>Select an available parking space</p></div><button className="refresh" onClick={loadData}>Refresh</button></div>
-            <div className="legend"><div><span className="legend-dot available-dot"/>Available</div><div><span className="legend-dot occupied-dot"/>Occupied</div><div><span className="legend-dot reserved-dot"/>Reserved</div></div>
-            <div className="parking-map"><div className="entrance">↓ ENTRANCE</div><div className="parking-grid">{filteredSpots.map(spot=><button key={spot.id} className={`parking-spot ${spot.status} ${selectedSpot?.id===spot.id?"selected":""}`} onClick={()=>{setSelectedSpot(spot);setReservation(null);setNotice("");}}><strong>{spot.id}</strong><span>{spot.type==="EV Charging"?"⚡":spot.type==="Accessible"?"♿":"P"}</span></button>)}</div><div className="road">DRIVEWAY</div></div>
-          </section>
-          <section className="panel details-panel">{selectedSpot ? <><div className="details-top"><div><span className="small-label">SELECTED SPACE</span><h2>{selectedSpot.id}</h2></div><div className={`status-badge ${selectedSpot.status}`}>{selectedSpot.status}</div></div><div className="spot-preview"><div className="big-parking-icon">P</div><strong>{selectedSpot.type}</strong><span>Parking facility</span></div><div className="details-list"><div><span>Hourly rate</span><strong>$2.50 / hr</strong></div><div><span>Spot status</span><strong>{selectedSpot.status}</strong></div></div>
-            {selectedSpot.status==="available" && !reservation && <div className="booking-fields"><label>Phone number (include country code)</label><input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+15551234567"/><label>Name (optional)</label><input value={customerName} onChange={e=>setCustomerName(e.target.value)} placeholder="Customer name"/><button className="reserve-button" disabled={busy} onClick={reserveSpot}>{busy?"Processing…":"Reserve Space"}</button></div>}
-            {reservation && <><p className="payment-note">Reservation created. Complete payment through secure Stripe Checkout.</p><button className="reserve-button" disabled={busy} onClick={payForReservation}>Continue to payment</button></>}
-            {selectedSpot.status!=="available" && <button className="reserve-button disabled" disabled>{selectedSpot.status==="occupied"?"Currently Occupied":"Already Reserved"}</button>}
-          </> : <div className="empty-selection"><div className="empty-icon">P</div><h3>Select a parking space</h3><p>Click a space on the map to view its details and reserve it.</p></div>}</section>
-        </div> : <section className="panel activity-panel"><h3>Event history</h3><p>Recorded events from the ParkSmart database.</p><EventList history={history}/></section>}
-        {activePage !== "History" && <section className="panel activity-panel"><div className="panel-header"><div><h3>Recent Activity</h3><p>Latest recorded facility events</p></div><button className="view-all" onClick={()=>setActivePage("History")}>View all</button></div><EventList history={history.slice(0,6)}/></section>}
-      </section>
+      </div>
+    </header>
+    <main className="workspace">
+      <Notice error={error} />
+      {page !== "Admin" && <h1>{page}</h1>}
+      {page === "Parking map" && <ParkingMap user={user} onExpired={onSessionExpired} openParking={() => setPage("My parking")} />}
+      {page === "My parking" && <MyParking user={user} onUser={onUser} onExpired={onSessionExpired} />}
+      {page === "Admin" && <Admin onExpired={onSessionExpired} />}
     </main>
-  </div>;
+  </>;
 }
-function EventList({history}) {
-  if (!history.length) return <p className="empty-events">No events recorded yet.</p>;
-  const label = e => ({reservation_created:"Reservation created",payment_started:"Payment started",payment_completed:"Payment completed",customer_checked_in:"Customer checked in",parking_spot_cleared:"Parking spot cleared",reservation_expired_no_show:"Reservation expired (no-show)"}[e] || e.replaceAll("_"," "));
-  return <div className="activity-list">{history.map(e=><div className="activity" key={e.id}><div className="activity-icon blue">•</div><div><strong>{label(e.event_type)}{e.spot_id?` · ${e.spot_id}`:""}</strong><span>{new Date(e.created_at).toLocaleString()} {e.phone?` · ${e.phone}`:""}</span></div></div>)}</div>;
+
+// Primary app 'director'. Checks for valid session and displays relevant components.
+export default function App() {
+  const [user, setUser] = useState(undefined);
+  useEffect(() => {
+    let active = true;
+    api("/auth/me").then(result => { if (active) setUser(result); }).catch(() => { if (active) setUser(null); });
+    return () => { active = false; };
+  }, []);
+  const logout = useCallback(() => setUser(null), []);
+  if (user === undefined) return <main className="login-shell" role="status">Loading ParkSmart…</main>;
+  return user ? <Dashboard key={user.user_id} user={user} onUser={setUser} onLogout={logout} /> : <SignIn onLogin={setUser} />;
 }
-export default App;
