@@ -210,7 +210,7 @@ export default function Kiosk() {
   }
 
   // Renders the entire kiosk UI, changing the displayed page based on the current state.
-  return <main className="kiosk">
+  return <main className={mode ? "kiosk" : "kiosk kiosk-home"}>
     <header className="kiosk-header"><span className="brand"><span aria-hidden="true" className="brand-mark">P</span>ParkSmart</span></header>
     <section className="surface kiosk-panel">
       {!mode && <>

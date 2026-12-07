@@ -45,15 +45,28 @@
   padding-inline: clamp(.65rem, 2vw, 1.3rem);
 }
 
+.kiosk-home {
+  display: flex;
+  flex-direction: column;
+}
+
+.kiosk-home > .kiosk-panel {
+  flex: 1;
+  align-content: center;
+  text-align: center;
+}
+
 .kiosk-start {
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(.75rem, 2vh, 1.5rem);
+  width: min(100%, 42rem);
+  margin-inline: auto;
 }
 
 .kiosk-start button {
-  min-height: clamp(5.5rem, 13vw, 9rem);
-  font-size: clamp(1.2rem, 3vw, 2rem);
+  min-height: clamp(5rem, 13vh, 9rem);
+  font-size: clamp(1.25rem, 3vw, 2rem);
   text-wrap: balance;
 }
 
