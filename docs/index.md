@@ -1,5 +1,5 @@
 ---
-title: 'Smart Parking System'
+title: 'ParkSmart'
 ---
 # Project Documentation
 

@@ -1,4 +1,4 @@
-# Smart-Parking-System
+# ParkSmart
 Automatic parking system with web integration that uses check-in kiosks and a SQL database to track and log vehicles, helping to manage congestion, minimize tracking errors, and streamline the parking process for customers.
 
 # Requirements
