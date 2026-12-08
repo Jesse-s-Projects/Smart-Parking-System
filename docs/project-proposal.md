@@ -10,7 +10,7 @@ Document Version 1.1
 
 ### Basic Info
 
-Project Name: Smart Parking System
+Project Name: ParkSmart
 
 Team:
 * Jesse Reese
